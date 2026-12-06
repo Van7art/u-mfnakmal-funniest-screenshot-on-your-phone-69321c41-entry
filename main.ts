@@ -60,7 +60,9 @@ function main() {
   }
   const image = readFileSync(sourcePath);
 
-  // Gate checks, exactly as the competition rules state them.
+  // Gate checks, exactly as the competition rules state them: size first
+  // (cheap), then format and dimensions, so an oversized file fails
+  // before any pixel parsing runs.
   if (image.length > MAX_BYTES) {
     fail("entry.png is " + image.length + " bytes, over the 1 MiB limit");
   }
